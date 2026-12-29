@@ -4,7 +4,7 @@
 // @permissions native
 // @platform android
 
-const URL = "https://github.com/YOUR_USERNAME/sunbird-text-animation/releases/download/v0.1.0/libtextanim-arm64.so";
+const URL = "https://github.com/sytesn/sunbird-text-animation/releases/download/v0.1.0/libtextanim-arm64.so";
 const SHA = "93b8750854c44d016fd94cbf90faea5d310cfb87c898cab7cfe38eec8f3338ef";
 
 let library;
