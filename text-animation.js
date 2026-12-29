@@ -1,13 +1,14 @@
 // @description Animates letters as you type and delete, with a smooth gliding cursor. Port of bleelblep's Text Animation (GPL-3.0), modified 2026-12-29
-// @version 0.1.15
+// @version 0.1.16
 // @author bleelblep
 // @permissions native
 // @platform android
 
-const URL = "https://github.com/sytesn/sunbird-text-animation/releases/download/v0.1.0/libtextanim-arm64.so";
-const SHA = "93b8750854c44d016fd94cbf90faea5d310cfb87c898cab7cfe38eec8f3338ef";
+const URL = "https://github.com/quitism/sunbird-text-animation/releases/download/v0.1.0/libtextanim-arm64-debug.so";
+const SHA = "9a8a747303e45c2146171bd15346dd0afe35d9fc82386ab297752c1da34f614d";
 
 let library;
+let problem = "library still loading";
 
 const push = (patch) => {
   if (library === undefined) return;
@@ -46,6 +47,16 @@ const schema = Object.fromEntries([
   toggle("cursorTrail", "Stretchy trail", "Stretches out behind itself as it moves.", true),
   slider("cursorSpeed", "Cursor speed", 6, 40, 1, 18, "Higher catches up faster."),
   toggle("everywhere", "Every text field", "Search, profile and settings boxes too, not just the message box. Password fields never animate.", false),
+  ["debug", {
+    type: "button",
+    title: "Copy debug report",
+    onPress() {
+      let report = phoenix.native ? problem : "native permission not granted";
+      if (library !== undefined) report = phoenix.native.call(library, "configure", '{"report":true}') ?? "no reply";
+      phoenix.ui.copy(report);
+      phoenix.ui.toast("Debug report copied");
+    },
+  }],
   ["credit", { type: "notice", title: "Made by bleelblep" }],
 ]);
 
@@ -59,7 +70,8 @@ if (phoenix.native) {
       push({});
     })
     .catch((error) => {
-      phoenix.log("load failed:", String(error));
+      problem = "load failed: " + error;
+      phoenix.log(problem);
       phoenix.ui.toast("Text Animation failed to load: " + error);
     });
 }
