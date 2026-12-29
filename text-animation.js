@@ -1,10 +1,10 @@
 // @description Animates letters as you type and delete, with a smooth gliding cursor. Port of bleelblep's Text Animation (GPL-3.0), modified 2026-12-29
-// @version 0.1.14
+// @version 0.1.15
 // @author bleelblep
 // @permissions native
 // @platform android
 
-const URL = "https://github.com/sytesn/sunbird-text-animation/releases/download/v0.1.0/libtextanim-arm64.so";
+const URL = "https://github.com/YOUR_USERNAME/sunbird-text-animation/releases/download/v0.1.0/libtextanim-arm64.so";
 const SHA = "93b8750854c44d016fd94cbf90faea5d310cfb87c898cab7cfe38eec8f3338ef";
 
 let library;
@@ -51,13 +51,15 @@ const schema = Object.fromEntries([
 
 const settings = phoenix.settings.define(schema);
 
-phoenix.native
-  .load(URL, SHA)
-  .then((id) => {
-    library = id;
-    push({});
-  })
-  .catch((error) => {
-    phoenix.log("load failed:", String(error));
-    phoenix.ui.toast("Text Animation failed to load: " + error);
-  });
+if (phoenix.native) {
+  phoenix.native
+    .load(URL, SHA)
+    .then((id) => {
+      library = id;
+      push({});
+    })
+    .catch((error) => {
+      phoenix.log("load failed:", String(error));
+      phoenix.ui.toast("Text Animation failed to load: " + error);
+    });
+}
