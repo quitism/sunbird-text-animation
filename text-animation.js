@@ -1,11 +1,11 @@
 // @description Animates letters as you type and delete, with a smooth gliding cursor. Port of bleelblep's Text Animation (GPL-3.0), modified 2026-12-29
-// @version 0.1.16
+// @version 0.1.17
 // @author bleelblep
 // @permissions native
 // @platform android
 
-const URL = "https://github.com/quitism/sunbird-text-animation/releases/download/v0.1.0/libtextanim-arm64-debug.so";
-const SHA = "9a8a747303e45c2146171bd15346dd0afe35d9fc82386ab297752c1da34f614d";
+const URL = "https://github.com/quitism/sunbird-text-animation/releases/download/v0.1.0/libtextanim-arm64-v2.so";
+const SHA = "f870152a2bacfae1f3bd41697cfadb09db47bfef5421e235c2cf82bb632fa29c";
 
 let library;
 let problem = "library still loading";
@@ -14,7 +14,7 @@ const push = (patch) => {
   if (library === undefined) return;
   const state = {};
   for (const key of Object.keys(schema)) {
-    if (schema[key].type !== "button" && schema[key].type !== "notice") state[key] = settings[key];
+    if (schema[key].type !== "button" && schema[key].type !== "notice" && schema[key].type !== "text") state[key] = settings[key];
   }
   const answer = phoenix.native.call(library, "configure", JSON.stringify({ ...state, ...patch }));
   if (answer !== "ok") {
@@ -27,6 +27,7 @@ const toggle = (key, title, description, value) => [key, { type: "switch", title
 const slider = (key, title, min, max, step, value, description) => [key, { type: "slider", title, description, min, max, step, default: value, onChange: (v) => push({ [key]: Math.round(v / step) * step }) }];
 
 const schema = Object.fromEntries([
+  ["tryIt", { type: "text", title: "Try it here", description: "Typing smoothly…", default: "" }],
   toggle("typing", "Animate new letters", "Each letter fades in at its spot. Pastes ripple in one after another.", true),
   toggle("slide", "Slide up", "Rises into place from a little below.", true),
   toggle("blur", "Unblur", "Starts blurry and comes into focus.", true),
