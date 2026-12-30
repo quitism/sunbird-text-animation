@@ -1,11 +1,11 @@
 // @description Animates letters as you type and delete, with a smooth gliding cursor. Port of bleelblep's Text Animation (GPL-3.0), modified 2026-12-29
-// @version 0.1.17
+// @version 0.1.18
 // @author bleelblep
 // @permissions native
 // @platform android
 
-const URL = "https://github.com/quitism/sunbird-text-animation/releases/download/v0.1.0/libtextanim-arm64-v2.so";
-const SHA = "f870152a2bacfae1f3bd41697cfadb09db47bfef5421e235c2cf82bb632fa29c";
+const URL = "https://github.com/quitism/sunbird-text-animation/releases/download/v0.1.0/libtextanim-arm64-v3.so";
+const SHA = "fd8d605ec4a26b84739247a34af1378a97953ba2463ce62699889ce0a0efeab5";
 
 let library;
 let problem = "library still loading";
